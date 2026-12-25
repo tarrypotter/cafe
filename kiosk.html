@@ -10,7 +10,7 @@
 <title>세종월드교회 카페 · 키오스크</title>
 <link rel="apple-touch-icon" sizes="180x180" href="./icon-180.png">
 <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png">
-<link rel="stylesheet" href="./style.css?v=23">
+<link rel="stylesheet" href="./style.css?v=24">
 <style>
   /* ---- 키오스크(태블릿) · 다크 글래스 ---- */
   .kiosk { height: 100dvh; display: flex; flex-direction: column; overflow: hidden; }
@@ -272,8 +272,8 @@ import {
   db, BRAND, CATS, CAT_NAME, HANDDRIP_NOTE, DEFAULT_CONFIG, won, tierOf, tierShort,
   priceOf, shortId, esc, lockZoom, ensureMenus, watchConfig, collection, doc, addDoc, setDoc, getDoc, getDocs, onSnapshot, query, where,
   copyText, profileFrom, hydrateProfile, whoTag, ageTag, tierName, menuMatches, hhmm, timeAgo, itemsSummary, memberKeyOf, pushTokensOf,
-  ownerStatusOf, ownerTitle
-} from './core.js?v=23';
+  ownerStatusOf, ownerTitle, ownerFresh
+} from './core.js?v=24';
 
 lockZoom();
 
@@ -300,6 +300,8 @@ function renderOwner() {
   const box = $('#kOwner');
   if (!box) return;
   const st = ownerStatusOf(S.cfg);
+  box.classList.toggle('hide', !ownerFresh(st));
+  if (!ownerFresh(st)) { box.innerHTML = ''; return; }     // 하루가 지난 안내는 숨깁니다
   const out = st.id === 'out';
   const when = st.updatedAt ? timeAgo(st.updatedAt) + ' 확인' : '';
   const sub = [st.memo, when].filter(Boolean).join(' · ');

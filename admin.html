@@ -10,7 +10,7 @@
 <title>세종월드교회 카페 · 사장님</title>
 <link rel="apple-touch-icon" sizes="180x180" href="./icon-180.png">
 <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png">
-<link rel="stylesheet" href="./style.css?v=23">
+<link rel="stylesheet" href="./style.css?v=24">
 <style>
   /* ---- 사장님 화면 · 다크 글래스 ---- */
   .pin-wrap { height: 100dvh; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 24px; }
@@ -285,11 +285,11 @@ import {
   db, BRAND, CATS, CAT_NAME, DEFAULT_CONFIG, won, tierOf, tierLabel, tierShort, priceOf, shortId,
   timeAgo, hhmm, esc, lockZoom, ensureMenus, ensureConfig, watchConfig, copyText,
   getTiers, customTiers, tierName,
-  ownerStatusOf, ownerTitle, saveOwnerStatus, OWNER_PLACES, OWNER_ORDER,
+  ownerStatusOf, ownerTitle, ownerFresh, saveOwnerStatus, OWNER_PLACES, OWNER_ORDER,
   collection, doc, addDoc, setDoc, updateDoc, deleteDoc, onSnapshot, getDocs, getDoc, query, orderBy,
   limit, beep, buzz, notify, askNotifyPermission, ORDER_STATUS, channelLabel, itemsSummary, whoTag, menuMatches, memberKeyOf, arrayUnion,
   sendPush, pushTokensOf, registerPush, pushTokenLocal, pushAvailable
-} from './core.js?v=23';
+} from './core.js?v=24';
 
 lockZoom();
 
@@ -555,7 +555,7 @@ function ownerCard() {
   const out = st.id === 'out';
   const when = st.updatedAt ? hhmm(st.updatedAt) + ' 변경' : '아직 설정 전';
   const title = out ? '지금 사장님은 출타중이에요' : '사장님은 지금 ' + esc(st.place.label) + '에 계세요';
-  const sub = [st.memo, when].filter(Boolean).join(' · ');
+  const sub = [st.memo, when, st.updatedAt && !ownerFresh(st) ? '하루가 지나 손님 화면에는 안 보여요' : ''].filter(Boolean).join(' · ');
   return `<div class="owner-card${out ? ' out' : ''}">
     <div class="oc-top">
       <div class="oc-i">${out ? '🚶' : st.place.ico}</div>

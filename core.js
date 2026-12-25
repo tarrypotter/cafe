@@ -37,12 +37,12 @@ export const BRAND = {
 /* ---------------- 메뉴 시드 (실제 메뉴판) ---------------- */
 // youth = 청년처, college = 대학부
 export const CATS = [
-  { key: 'coffee',   name: 'COFFEE' },
-  { key: 'beverage', name: 'BEVERAGE' },
-  { key: 'ade',      name: 'ADE' },
-  { key: 'handdrip', name: 'HAND DRIP' },
-  { key: 'tea',      name: 'TEA' },
-  { key: 'dessert',  name: 'DESSERT' }
+  { key: 'coffee',   name: '커피' },
+  { key: 'beverage', name: '음료' },
+  { key: 'ade',      name: '에이드' },
+  { key: 'handdrip', name: '핸드드립' },
+  { key: 'tea',      name: '차' },
+  { key: 'dessert',  name: '디저트' }
 ];
 export const CAT_NAME = Object.fromEntries(CATS.map(c => [c.key, c.name]));
 
@@ -146,6 +146,11 @@ export function ownerStatusOf(cfg) {
     memo: String(c.ownerMemo == null ? '' : c.ownerMemo).trim(),
     updatedAt: Number(c.ownerUpdatedAt) || 0
   };
+}
+
+/** 하루 안에 확인한 안내만 손님 화면에 보여 줍니다 (오래된 위치·메모로 헛걸음하지 않게) */
+export function ownerFresh(st) {
+  return !!(st && st.updatedAt && Date.now() - st.updatedAt < 24 * 60 * 60 * 1000);
 }
 
 /** 한 줄 요약 — 손님 화면 배너 제목 */
