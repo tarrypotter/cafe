@@ -639,16 +639,6 @@
   <div class="sheet-foot"><button class="btn primary block" id="doneOk" type="button">확인</button></div>
 </section>
 
-<script>
-  /* Firebase 모듈을 받아 오는 동안에도 로그인 화면이 먼저 뜨도록 (세션이 없을 때만) */
-  try {
-    var sess = JSON.parse(localStorage.getItem('cafe.session') || 'null');
-    if (!sess || !sess.acct) setTimeout(function () {
-      var box = document.getElementById('sheetAuth');
-      if (box) box.classList.add('open');
-    }, 240);
-  } catch (e) { }
-</script>
 <script type="module">
 import {
   db, BRAND, CATS, CAT_NAME, HANDDRIP_NOTE, DEFAULT_CONFIG, won, tierOf, tierLabel, tierShort,
@@ -1079,7 +1069,7 @@ function renderMenu(force) {
       <div class="hero-top">
         <div>
           <b>${(S.profile && ACCT) ? `${esc(S.profile.name)}님, 무엇을 드릴까요?` : '로그인하면 바로 주문할 수 있어요'}</b>
-          <p>카드 없이 <b style="font-size:inherit;color:var(--ink)">계좌이체(${esc(S.cfg.bank)} ${esc(S.cfg.holder)})</b> 또는 <b style="font-size:inherit;color:var(--ink)">현장 현금</b>으로 결제해요.</p>
+          <p>결제는 <b style="font-size:inherit;color:var(--ink)">계좌이체(${esc(S.cfg.bank)} ${esc(S.cfg.holder)})</b> 또는 <b style="font-size:inherit;color:var(--ink)">현장 현금</b>으로 해요.</p>
         </div>
         ${(S.profile && ACCT) ? '' : '<button class="btn accent" id="heroLogin" type="button">로그인</button>'}
       </div>
