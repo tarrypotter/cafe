@@ -279,7 +279,7 @@ input, textarea { -webkit-user-select: text; user-select: text; }
   box-shadow: var(--card-shadow); position: relative; overflow: hidden;
 }
 .card::before {
-  content: ''; position: absolute; inset: 0 0 auto; height: 1px;
+  content: ''; position: absolute; top: 0; right: 0; bottom: auto; left: 0; height: 1px;
   background: linear-gradient(90deg, transparent, rgba(var(--w), .22), transparent);
 }
 .sec-title { display: flex; align-items: baseline; justify-content: space-between; padding: 18px 16px 8px; }

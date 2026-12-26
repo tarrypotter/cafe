@@ -12,7 +12,7 @@
 <title>세종월드교회 카페 · 실시간 주문 현황</title>
 <link rel="apple-touch-icon" sizes="180x180" href="./icon-180.png">
 <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png">
-<link rel="stylesheet" href="./style.css?v=25">
+<link rel="stylesheet" href="./style.css?v=26">
 <style>
   /* ---- 전용 전광판 · 멀리서도 읽히는 큰 글자 ---- */
   .bd-wrap { height: 100%; height: 100dvh; display: flex; flex-direction: column; }
@@ -60,6 +60,19 @@
   .bd-time { margin-left: auto; flex: 0 0 auto; font-size: 11.5px; color: var(--muted); font-variant-numeric: tabular-nums; }
   .bd-items { margin-top: 4px; font-size: clamp(12.5px, 2vw, 14px); color: var(--sub); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .bd-row.pick .bd-no { color: var(--ok); }
+  /* 태블릿·모니터를 세워 두고 멀리서 볼 때: 화면이 큰 만큼 글자도 크게, 주문 내용은 두 줄까지 */
+  @media (min-width: 780px) {
+    .bd-stat { padding: 18px 22px; }
+    .bd-stat b { font-size: clamp(54px, 7vw, 96px); }
+    .bd-stat span { font-size: clamp(13px, 1.5vw, 20px); }
+    .bd-sec { padding: 14px 20px; }
+    .bd-sec b, .bd-sec em { font-size: clamp(14px, 1.6vw, 22px); }
+    .bd-row { padding: 16px 20px; }
+    .bd-no, .bd-nm { font-size: clamp(19px, 2.3vw, 32px); }
+    .bd-time { font-size: clamp(12.5px, 1.3vw, 18px); }
+    .bd-items { font-size: clamp(15px, 1.75vw, 24px); line-height: 1.4; white-space: normal; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
+    .bd-empty { font-size: clamp(14px, 1.5vw, 20px); padding: 40px 20px; }
+  }
   .bd-empty { padding: 26px 16px; text-align: center; color: var(--muted); font-size: 12.5px; }
 
   .bd-foot {

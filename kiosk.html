@@ -10,7 +10,7 @@
 <title>세종월드교회 카페 · 키오스크</title>
 <link rel="apple-touch-icon" sizes="180x180" href="./icon-180.png">
 <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png">
-<link rel="stylesheet" href="./style.css?v=25">
+<link rel="stylesheet" href="./style.css?v=26">
 <style>
   /* ---- 키오스크(태블릿) · 다크 글래스 ---- */
   /* 예전 태블릿 브라우저는 dvh를 몰라서, 앞에 100%를 함께 적어야 스크롤이 됩니다 */
@@ -70,6 +70,8 @@
   .k-item .p { margin-top: auto; display: flex; align-items: baseline; gap: 6px; flex-wrap: wrap; }
   .k-item .p b { font-size: 14.5px; color: var(--brand); }
   .k-item .p span { font-size: 10px; color: var(--muted); }
+  .k-item .p .pp { display: inline-flex; align-items: baseline; gap: 4px; white-space: nowrap; }   /* 값과 이름이 떨어지지 않게 */
+  .k-item .p { row-gap: 1px; }
 
   /* 오른쪽: 주문서 패널 — 가로 태블릿에서는 폭이 화면에 따라 늘어납니다 */
   .k-right-pane {
@@ -94,6 +96,7 @@
   }
   .k-clear svg { width: 11px; height: 11px; flex: 0 0 auto; }
   .k-clear:active { transform: scale(.95); background: rgba(240, 138, 128, .22); border-color: rgba(240, 138, 128, .5); color: #ffb7af; }
+  .k-lines .k-none { padding: 24px 0; }
   .k-lines .k-line { padding: 10px 0; border-bottom: 1px solid var(--line); }
   .k-l-top { display: flex; align-items: flex-start; gap: 8px; }
   .k-line .li { flex: 1 1 auto; min-width: 0; }
@@ -110,7 +113,7 @@
   .k-del:active { transform: scale(.94); background: rgba(240, 138, 128, .26); border-color: rgba(240, 138, 128, .62); color: #ffb7af; }
   .k-l-bot { display: flex; align-items: center; gap: 8px; margin-top: 7px; }
   .k-line .tseg { display: inline-flex; gap: 2px; padding: 3px; border-radius: 10px; background: rgba(255, 255, 255, .04); border: 1px solid var(--line); }
-  .k-line .tseg button { padding: 5px 9px; border-radius: 7px; font-size: 10.5px; font-weight: 800; color: var(--muted); letter-spacing: .03em; transition: .18s var(--spring); }
+  .k-line .tseg button { padding: 9px 12px; border-radius: 8px; font-size: 12px; font-weight: 800; color: var(--muted); letter-spacing: .03em; transition: .18s var(--spring); }
   .k-line .tseg button.on { background: var(--brand-soft); color: var(--brand-2); box-shadow: inset 0 0 0 1px rgba(233, 189, 148, .3); }
   .k-line .k-fix { font-size: 10px; font-weight: 800; color: var(--muted); letter-spacing: .07em; }
   .k-line .q { margin-left: auto; display: flex; align-items: center; gap: 6px; }
@@ -178,6 +181,7 @@
     .check-row { padding: 9px 11px; }
     .k-memchips { display: none; }
     .k-cart { padding: 8px 14px; }
+    .k-lines .k-none { padding: 12px 0 10px; }
     .k-cart .textarea { height: 46px; min-height: 46px; }
     #kAcctNote { display: none; }        /* 세로에서는 아래 계좌번호 복사 버튼으로 기음 */
     .k-pane-foot { padding: 10px 14px calc(env(safe-area-inset-bottom) + 10px); }
@@ -199,6 +203,13 @@
     .k-top .k-right { order: 2; gap: 6px; }
     #kBoardBtn, #kStatus { font-size: 11px; padding: 4px 9px; }
   }
+  /* 펼친 접는 폰처럼 세로가 짧은 두 단 화면: 주문서를 낮춰 메뉴가 세 줄은 보이게 */
+  @media (max-width: 899px) and (min-height: 501px) and (max-height: 1000px) {
+    .k-right-pane { max-height: 48vh; max-height: 48dvh; }
+    .k-pane-foot .k-total { margin-bottom: 5px; }
+    .k-big { padding: 11px; }
+    .k-cart .textarea { height: 42px; min-height: 42px; }
+  }
   @media (max-height: 640px) {
     .k-top { padding: 9px 16px; }
     .k-cats { padding-top: 10px; }
@@ -219,6 +230,16 @@
     .k-pane-foot .row { margin: 0; }
     .k-pane-foot .row .btn { white-space: nowrap; }
   }
+  /* 고르기 창: HOT/ICED와 맛, 수량, 아래 단추 */
+  .opt-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .opt-btn {
+    min-height: 58px; padding: 14px 10px; border-radius: 16px; border: 1px solid var(--line-2);
+    background: rgba(var(--w), .045); font-size: 16px; font-weight: 800; color: var(--sub);
+    transition: .22s var(--spring); box-shadow: inset 0 1px 0 var(--sheen);
+  }
+  .opt-btn.on { border-color: rgba(233, 189, 148, .6); background: var(--brand-soft); color: var(--brand-2); box-shadow: 0 0 0 4px rgba(233, 189, 148, .1); }
+  .qty { display: flex; align-items: center; justify-content: center; gap: 14px; }
+  #mCancel { flex: 0 0 auto; min-width: 96px; white-space: nowrap; }
 </style>
 </head>
 <body>
@@ -427,7 +448,7 @@ function render() {
     html += '<div class="k-grid">';
     for (const m of items) {
       const tags = (m.tags || []).map(x => `<span class="badge ${/BEST/.test(x) ? '' : /NEW/.test(x) ? 'new' : /HOT/.test(x) ? 'hot' : 'gray'}">${esc(x)}</span>`).join('');
-      const price = named() ? `<b class="tnum">${won(priceOf(m, t))}</b><span>${tierShort(t)}</span>` : `<b class="tnum">${won(m.youth)}</b><span class="tiny">${esc(tierName('youth'))}</span><b class="tnum" style="color:var(--sub)">${won(m.college)}</b><span class="tiny">${esc(tierName('college'))}</span>`;
+      const price = named() ? `<b class="tnum">${won(priceOf(m, t))}</b><span>${tierShort(t)}</span>` : `<span class="pp"><b class="tnum">${won(m.youth)}</b><span class="tiny">${esc(tierName('youth'))}</span></span><span class="pp"><b class="tnum" style="color:var(--sub)">${won(m.college)}</b><span class="tiny">${esc(tierName('college'))}</span></span>`;
       html += `<button class="k-item ${m.soldout ? 'soldout' : ''}" data-i="${m.id}" type="button" ${m.soldout ? 'disabled' : ''}>
         <div class="n">${esc(m.name)}</div>
         <div class="row wrap" style="gap:4px">${tags}${m.soldout ? '<span class="badge gray">품절</span>' : ''}${m.temp === 'both' ? '<span class="badge gray">HOT/ICED</span>' : ''}</div>
@@ -477,7 +498,7 @@ function render() {
         </div>
       </div>
     </div>`;
-  }).join('') : '<div class="empty" style="padding:24px 0"><b>음료를 골라 주세요</b></div>';
+  }).join('') : '<div class="empty k-none"><b>음료를 골라 주세요</b></div>';
   $('#kLines').querySelectorAll('[data-inc]').forEach(b => b.onclick = () => {
     const k = b.dataset.inc; if (!S.cart[k] || S.cart[k].qty >= 20) return;
     S.cart[k].qty++; render();
