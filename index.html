@@ -57,7 +57,7 @@
   paint();if(mq&&mq.addEventListener)mq.addEventListener('change',paint);
 })();
 </script>
-<link rel="stylesheet" href="./style.css?v=24">
+<link rel="stylesheet" href="./style.css?v=25">
 <style>
   /* ---- 손님 앱 전용 · 다크 글래스 ---- */
   .tier-pill {
@@ -335,7 +335,7 @@
     .cartbar { left: 50%; right: auto; width: min(620px, calc(100% - 24px)); margin-left: calc(min(620px, 100% - 24px) / -2); }
     .chips { flex-wrap: wrap; overflow: visible; }
     .sheet { left: 0; right: 0; width: 100%; max-width: 560px; margin: 0 auto; border-left: 1px solid var(--line-2); border-right: 1px solid var(--line-2); }
-    body.sheet-open::after { content: ''; position: fixed; inset: 0; z-index: 57; background: rgba(0, 0, 0, .5); }
+    body.sheet-open::after { content: ''; position: fixed; top: 0; right: 0; bottom: 0; left: 0; z-index: 57; background: rgba(0, 0, 0, .5); }
   }
 </style>
 <!-- 세종월드교회 앱 모음에서 열었을 때만 보이는 '앱 모음' 돌아가기 손잡이 (따로 열면 안 보임) -->
@@ -398,10 +398,10 @@
 </script>
 <style>
 /* 앱으로 열 때 잠깐 뜨는 시작 화면. 휴대폰이 먼저 그리는 첫 화면(manifest 배경색, splash/ 그림)과 색·아이콘 자리가 같아야 이어져 보입니다 */
-#launch{display:none;position:fixed;inset:0;z-index:2147483600;overflow:hidden;background:#08080a;box-shadow:0 0 0 160px #08080a;color:#f4f4f6;font-family:"SUIT Variable",SUIT,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;text-align:center;-webkit-user-select:none;user-select:none}
+#launch{display:none;position:fixed;top:0;right:0;bottom:0;left:0;z-index:2147483600;overflow:hidden;background:#08080a;box-shadow:0 0 0 160px #08080a;color:#f4f4f6;font-family:"SUIT Variable",SUIT,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;text-align:center;-webkit-user-select:none;user-select:none}
 #launch.on{display:block}
 #launch.off{opacity:0;pointer-events:none;transition:opacity .32s ease}
-#launch>div{position:absolute;inset:0;transform:translateY(var(--y,0px))}
+#launch>div{position:absolute;top:0;right:0;bottom:0;left:0;transform:translateY(var(--y,0px))}
 #launch img{position:absolute;left:50%;top:50%;width:112px;height:112px;margin:-56px 0 0 -56px}
 #launch p{position:absolute;left:0;right:0;top:calc(50% + 78px);margin:0;font-size:22px;font-weight:700;line-height:1.35;letter-spacing:-.02em;animation:launchName .5s .08s both}
 #launch small{display:block;margin-bottom:2px;font-size:13px;font-weight:500;letter-spacing:0;color:#e9bd94}
