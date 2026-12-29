@@ -732,9 +732,9 @@ import {
   hydrateProfile, whoTag, tierName, getTiers, menuMatches, itemsSummary, memberKeyOf, giFromAge, profileFrom,
   acctOf, acctProblem, pwProblem, pwHashOf, newSalt,
   watchConfig, collection, doc, addDoc, getDoc, setDoc, updateDoc, arrayUnion, onSnapshot, query, where, ORDER_STATUS, channelLabel, copyText,
-  ownerStatusOf, ownerTitle, ownerFresh, OWNER_PLACES, OWNER_ORDER,
+  ownerStatusOf, ownerTitle, ownerSet, OWNER_PLACES, OWNER_ORDER,
   beep, buzz, notify, askNotifyPermission, registerPush, pushTokenLocal, pushTokensOf, PUSH, pushAvailable, sendPush
-} from './core.js?v=24';
+} from './core.js?v=25';
 
 lockZoom();
 
@@ -1127,7 +1127,7 @@ function setQ(v) {
    출타중이면 색부터 다르게 해서 헛걸음하지 않게 합니다. */
 function ownerBanner() {
   const st = ownerStatusOf(S.cfg);
-  if (!ownerFresh(st)) return '';          // 하루가 지난 안내는 틀릴 수 있어 숨깁니다
+  if (!ownerSet(st)) return '';            // 아직 정하지 않았거나 불러오는 중이면 비워 둡니다
   const out = st.id === 'out';
   const when = timeAgo(st.updatedAt) + ' 확인';
   const sub = [st.memo, when].filter(Boolean).join(' · ');

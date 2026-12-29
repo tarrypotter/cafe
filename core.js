@@ -148,9 +148,9 @@ export function ownerStatusOf(cfg) {
   };
 }
 
-/** 하루 안에 확인한 안내만 손님 화면에 보여 줍니다 (오래된 위치·메모로 헛걸음하지 않게) */
-export function ownerFresh(st) {
-  return !!(st && st.updatedAt && Date.now() - st.updatedAt < 24 * 60 * 60 * 1000);
+/** 사장님이 위치를 한 번이라도 정했으면 늘 보여 줍니다 (언제 확인했는지는 배너에 함께 적힙니다) */
+export function ownerSet(st) {
+  return !!(st && st.updatedAt);
 }
 
 /** 한 줄 요약 — 손님 화면 배너 제목 */

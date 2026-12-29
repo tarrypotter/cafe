@@ -309,8 +309,8 @@ import {
   db, BRAND, CATS, CAT_NAME, HANDDRIP_NOTE, DEFAULT_CONFIG, won, tierOf, tierShort,
   priceOf, shortId, esc, lockZoom, ensureMenus, watchConfig, collection, doc, addDoc, setDoc, getDoc, getDocs, onSnapshot, query, where,
   copyText, profileFrom, hydrateProfile, whoTag, ageTag, tierName, menuMatches, hhmm, timeAgo, itemsSummary, memberKeyOf, pushTokensOf,
-  ownerStatusOf, ownerTitle, ownerFresh
-} from './core.js?v=24';
+  ownerStatusOf, ownerTitle, ownerSet
+} from './core.js?v=25';
 
 lockZoom();
 
@@ -337,8 +337,8 @@ function renderOwner() {
   const box = $('#kOwner');
   if (!box) return;
   const st = ownerStatusOf(S.cfg);
-  box.classList.toggle('hide', !ownerFresh(st));
-  if (!ownerFresh(st)) { box.innerHTML = ''; return; }     // 하루가 지난 안내는 숨깁니다
+  box.classList.toggle('hide', !ownerSet(st));
+  if (!ownerSet(st)) { box.innerHTML = ''; return; }       // 아직 정하지 않았거나 불러오는 중
   const out = st.id === 'out';
   const when = st.updatedAt ? timeAgo(st.updatedAt) + ' 확인' : '';
   const sub = [st.memo, when].filter(Boolean).join(' · ');
